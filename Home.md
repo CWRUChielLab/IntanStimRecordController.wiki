@@ -1,6 +1,6 @@
 # Welcome to the IntanStimRecordController wiki!
 
-### Notes on Compiling
+### Notes on Compiling on Windows
 
 1.  Installed Visual Studio Community 2019:
 
