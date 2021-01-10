@@ -31,9 +31,19 @@
 
         C:\Qt\Qt5.12.10\5.12.10\msvc2017_64\bin
 
-4.  Opened the "x64 Native Tools Command Prompt for VS 2019" prompt, and then built the application using my new Makefile:
+4.  Opened the "x64 Native Tools Command Prompt for VS 2019" prompt, and then built the application using my new top-level Makefile:
 
         cd C:\Users\Jeffrey\Documents\Research\IntanStimRecordController
         nmake
+
+    which is essentially the same as this:
+
+        cd C:\Users\Jeffrey\Documents\Research\IntanStimRecordController
+        mkdir build
+        cd build
+        qmake ..\source\IntanStimRecordController.pro
+        nmake release
+        windeployqt --dir release-deploy release\IntanStimRecordController.exe
+        cp release\IntanStimRecordController.exe ..\main.bit "..\Opal Kelly library files\Windows 64-bit\okFrontPanel.dll" release-deploy
 
     [This build process seemed to use the cl compiler, and when using another prompt it complained about not having cl, so possibly "C++ Clang Compiler for Windows (10.0.0)" from VS is necessary. On the other hand, maybe qmake selected that automatically because it was available, but it would have fallen back to something else if it wasn't, such as MinGW if that had been installed with Qt.]
